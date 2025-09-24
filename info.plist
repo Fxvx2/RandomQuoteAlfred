@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.alfred.dailyquotes</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>1A2B3C4D-5E6F-7G8H-9I0J-1K2L3M4N5O6P</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>2B3C4D5E-6F7G-8H9I-0J1K-2L3M4N5O6P7Q</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Daily Quotes Team</string>
+	<key>description</key>
+	<string>Get daily inspirational quotes with author information and source links. Features 3 rotating quotes from multiple APIs with smart caching.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Daily Quotes Enhanced</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>quote</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Fetching daily quotes...</string>
+				<key>script</key>
+				<string>python3 main.py "{query}"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Get today's inspirational quotes</string>
+				<key>title</key>
+				<string>Daily Quotes</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>1A2B3C4D-5E6F-7G8H-9I0J-1K2L3M4N5O6P</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>if [ "$1" = "refresh" ]; then
+	python3 main.py "refresh"
+elif [ "$1" != "" ]; then
+	echo -n "$1" | pbcopy
+	echo "Quote copied to clipboard"
+fi</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>2B3C4D5E-6F7G-8H9I-0J1K-2L3M4N5O6P7Q</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string># Daily Quotes Enhanced
+
+Get daily inspirational quotes with author information and source links.
+
+## Usage
+- Type `quote` to get today's 3 daily quotes
+- Press Enter to copy the full quote
+- Press ⌘+Enter to open the source link
+- Press ⌥+Enter to copy just the quote text
+- Press ⌃+Enter to copy just the author name
+
+## Features
+- 3 rotating daily quotes from multiple APIs
+- Smart caching (quotes refresh daily)
+- Offline fallback database
+- Rich formatting with author and tags
+- Source links for further reading
+
+## APIs Used
+- Quotable API
+- ZenQuotes API
+- API Ninjas (optional)
+
+Open source workflow for Alfred</string>
+	<key>uidata</key>
+	<dict>
+		<key>1A2B3C4D-5E6F-7G8H-9I0J-1K2L3M4N5O6P</key>
+		<dict>
+			<key>xpos</key>
+			<integer>100</integer>
+			<key>ypos</key>
+			<integer>200</integer>
+		</dict>
+		<key>2B3C4D5E-6F7G-8H9I-0J1K-2L3M4N5O6P7Q</key>
+		<dict>
+			<key>xpos</key>
+			<integer>400</integer>
+			<key>ypos</key>
+			<integer>200</integer>
+		</dict>
+	</dict>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/daily-quotes/alfred-workflow</string>
+</dict>
+</plist>
